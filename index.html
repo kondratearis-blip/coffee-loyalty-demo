@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Онлайн-карта лояльности для кофейни — 7-й кофе в подарок | демо</title>
+  <meta name="description" content="Онлайн-карта лояльности для кофейни без приложения и абонентской платы: 6 кофе — 7-й в подарок, штамп по QR, защита от накруток. Живое демо.">
+  <meta name="theme-color" content="#24170f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Седьмой кофе — в подарок. Карта — в телефоне">
+  <meta property="og:description" content="Живое демо онлайн-карты лояльности для кофейни: гость, бариста и владелец на одной странице.">
+  <meta property="og:image" content="og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Карта лояльности кофейни в телефоне: 6 кофе — 7-й в подарок">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/cormorant-garamond-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- прячет анимируемое до старта GSAP; если GSAP не загрузится за 3 с — контент виден -->
+  <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove("js")},3000);</script>
+  <link rel="stylesheet" href="css/lenis.css">
+  <link rel="stylesheet" href="css/motion-kit.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Иконки -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-.6.8-.6 1.7 0 2.5M12 3c-.6.8-.6 1.7 0 2.5"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8.5V20"/><path d="M12 8.5C10.5 5 7 4.5 7 6.5S10 8.5 12 8.5ZM12 8.5c1.5-3.5 5-4 5-2s-3 2-5 2Z"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2M16 16h2v2"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.3 3 7.6 7 9 4-1.4 7-4.7 7-9V6l-7-2.5Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="14" r="4"/><path d="m11 11 8.5-8.5M16 6l2.5 2.5M14 8l2 2"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16"/><rect x="5.5" y="11" width="3" height="6" rx=".5"/><rect x="10.5" y="7" width="3" height="10" rx=".5"/><rect x="15.5" y="4" width="3" height="13" rx=".5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4L12 4Z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4.5 9"/><path d="M4.5 4.5V9H9"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5.5 3.5 12 9 18.5h11.5v-13H9Z"/><path d="m11.5 9.5 5 5M16.5 9.5l-5 5"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="13" rx="2.5"/><path d="M3.5 10h17M15.5 14.5h2"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><rect x="9" y="6" width="2.5" height="2.5" rx=".6"/><rect x="12.5" y="6" width="2.5" height="2.5" rx=".6"/><rect x="9" y="9.5" width="2.5" height="2.5" rx=".6"/><path d="M13.75 9.5v2.5M12.5 10.75H15"/></symbol>
+      <symbol id="i-forward" viewBox="0 0 24 24"><path d="M4 6.5v11l7-5.5-7-5.5ZM12 6.5v11l7-5.5-7-5.5Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6.5 18.5 12 13 17.5"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5H6.5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1H14M10 12h10M16.5 8.5 20 12l-3.5 3.5"/></symbol>
+      <symbol id="i-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="8.5" transform="rotate(35 12 12)"/><path d="M8.5 17.5c2.5-2 1-6 3.5-8s3.5-2.5 3.5-2.5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip" href="#demo">Перейти к демо</a>
+
+  <header class="header" data-header>
+    <div class="header__in">
+      <a class="logo" href="#top">
+        <span class="logo__mark" aria-hidden="true"><svg><use href="#i-cup"/></svg></span>
+        <span class="logo__name" data-brand-name>Арча</span>
+        <span class="logo__tag">демо карты лояльности</span>
+      </a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#how">Как работает</a>
+        <a href="#demo">Демо</a>
+        <a href="#protect">Защита</a>
+        <a href="#launch">Запуск</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="btn btn--small btn--dark header__cta" href="#demo">Открыть демо</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ГЕРОЙ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__in">
+        <div class="hero__text">
+          <p class="eyebrow" data-intro>Онлайн-карта лояльности для кофейни</p>
+          <h1 id="hero-title" class="hero__title" data-intro data-split="lines">Седьмой кофе&nbsp;— <span class="accent">в&nbsp;подарок.</span><br> Карта&nbsp;— в&nbsp;телефоне.</h1>
+          <p class="hero__lead" data-intro>Гость получает карту по QR на кассе, бариста ставит штамп за две секунды, а вы видите, кто и как часто возвращается. Без приложения, бумажных карточек и абонентской платы.</p>
+          <div class="hero__actions" data-intro>
+            <a class="btn btn--accent" href="#demo" data-magnetic="0.3">Открыть демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <button class="btn btn--ghost" type="button" data-autoplay-start data-magnetic="0.3"><svg aria-hidden="true"><use href="#i-play"/></svg> Показать за 30 секунд</button>
+          </div>
+          <ul class="hero__facts" data-intro>
+            <li><b>0 сом</b><span>в месяц после запуска</span></li>
+            <li><b>2 секунды</b><span>бариста на один штамп</span></li>
+            <li><b>15 секунд</b><span>гостю на получение карты</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual" data-intro aria-hidden="true">
+          <span class="hero__seven">7</span>
+          <div class="hero__seal">
+            <svg viewBox="0 0 120 120"><defs><path id="seal-path" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#seal-path" textLength="292" lengthAdjust="spacing">7-Й КОФЕ В ПОДАРОК ✦ БЕЗ ПРИЛОЖЕНИЯ ✦ </textPath></text></svg>
+            <span class="hero__seal-core"><svg><use href="#i-gift"/></svg></span>
+          </div>
+          <svg class="hero__steam" viewBox="0 0 160 120" fill="none">
+            <path data-steam d="M50 115c-14-18 14-30 0-50s12-34 2-60"/>
+            <path data-steam d="M82 115c-14-18 14-30 0-50s12-34 2-60"/>
+            <path data-steam d="M114 115c-14-18 14-30 0-50s12-34 2-60"/>
+          </svg>
+          <div class="hero-phone">
+            <div class="hero-phone__screen">
+              <div class="hero-phone__top"><span>9:41</span><span class="hero-phone__island"></span><span>5G</span></div>
+              <p class="hero-phone__hello">Привет, Айгерим</p>
+              <div class="loyalty-card loyalty-card--hero">
+                <div class="loyalty-card__head">
+                  <span class="loyalty-card__brand"><svg><use href="#i-cup"/></svg> <span data-brand-name>Арча</span></span>
+                  <span class="loyalty-card__kind">карта гостя</span>
+                </div>
+                <div class="stamps stamps--6" data-hero-stamps>
+                  <span class="stamp"><svg><use href="#i-cup"/></svg></span>
+                  <span class="stamp"><svg><use href="#i-cup"/></svg></span>
+                  <span class="stamp"><svg><use href="#i-cup"/></svg></span>
+                  <span class="stamp"><svg><use href="#i-cup"/></svg></span>
+                  <span class="stamp"><svg><use href="#i-cup"/></svg></span>
+                  <span class="stamp"><svg><use href="#i-cup"/></svg></span>
+                  <span class="stamp stamp--gift"><svg><use href="#i-gift"/></svg><em>7-й</em></span>
+                </div>
+                <p class="loyalty-card__note" data-hero-note>Ещё 2 кофе — и седьмой в подарок</p>
+              </div>
+              <div class="hero-phone__history">
+                <p><span>+1 штамп · Айпери</span><span>09:12</span></p>
+                <p><span>+1 штамп · Тимур</span><span>вчера</span></p>
+                <p><span>+2 штампа · Айпери</span><span>24 нояб</span></p>
+              </div>
+              <div class="hero-phone__qr">
+                <div class="hero-phone__qrcode" data-hero-qr></div>
+                <div>
+                  <b>Покажите бариста</b>
+                  <span>Код обновится через <span data-hero-count>24</span>&nbsp;с</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__badge hero__badge--a"><svg><use href="#i-check"/></svg> +1 штамп</div>
+          <div class="hero__badge hero__badge--b"><svg><use href="#i-shield"/></svg> Код меняется каждые 30&nbsp;с</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" data-marquee data-marquee-speed="50" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Без приложения</span><span class="ticker__dot">✦</span>
+        <span class="is-outline">Без бумажных карточек</span><span class="ticker__dot">✦</span>
+        <span>Без абонентской платы</span><span class="ticker__dot">✦</span>
+        <span class="is-outline">Android и iPhone</span><span class="ticker__dot">✦</span>
+        <span>Защита от накруток</span><span class="ticker__dot">✦</span>
+        <span class="is-outline">Штамп за две секунды</span><span class="ticker__dot">✦</span>
+      </div>
+    </div>
+
+    <!-- КАК РАБОТАЕТ: главная сцена со скроллом -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__num">01</span>Как это работает</p>
+        <h2 id="how-title" data-split="lines">Четыре шага&nbsp;— и бумажная карточка больше не нужна</h2>
+      </div>
+
+      <div class="how__stage">
+        <div class="how__frame" aria-hidden="true"><span class="how__island"></span></div>
+        <div class="how__progress" aria-hidden="true"><span class="how__counter"><b data-how-num>01</b> / 04</span><span class="how__bar"><i data-how-bar></i></span></div>
+
+        <article class="how__step">
+          <div class="how__text">
+            <span class="how__num">01</span>
+            <h3>Гость сканирует QR на кассе</h3>
+            <p>Камера телефона открывает карту кофейни. Имя, номер, галочка согласия — и через 15 секунд карта готова. Её можно положить иконкой на экран телефона.</p>
+          </div>
+          <div class="how__shot shot shot--poster" aria-hidden="true">
+            <div class="shot__poster">
+              <span class="shot__brand"><svg><use href="#i-cup"/></svg> <span data-brand-name>Арча</span></span>
+              <b>Седьмой кофе — в подарок</b>
+              <span class="shot__qrbox" data-static-qr="join"></span>
+              <span>Наведите камеру</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="how__step">
+          <div class="how__text">
+            <span class="how__num">02</span>
+            <h3>Бариста сканирует карту гостя</h3>
+            <p>На телефоне кофейни или планшете у кассы, со своим PIN. Отмечает, сколько кофе в заказе, — штамп появляется у гостя сразу.</p>
+          </div>
+          <div class="how__shot shot shot--scan" aria-hidden="true">
+            <div class="shot__viewfinder"><span class="shot__qrbox" data-static-qr="scan"></span><i class="shot__line"></i></div>
+            <div class="shot__row"><span>Айгерим</span><b>4 из 6</b></div>
+            <span class="shot__button">Поставить штамп</span>
+          </div>
+        </article>
+
+        <article class="how__step">
+          <div class="how__text">
+            <span class="how__num">03</span>
+            <h3>Шесть штампов — седьмой кофе в подарок</h3>
+            <p>Карта сама показывает подарок. Бариста выдаёт его одним нажатием, счётчик начинается заново, а лишние штампы переносятся.</p>
+          </div>
+          <div class="how__shot shot shot--gift" aria-hidden="true">
+            <div class="loyalty-card is-gift">
+              <div class="loyalty-card__head"><span class="loyalty-card__brand"><svg><use href="#i-cup"/></svg> <span data-brand-name>Арча</span></span></div>
+              <div class="stamps stamps--6 is-full">
+                <span class="stamp is-on"><svg><use href="#i-cup"/></svg></span><span class="stamp is-on"><svg><use href="#i-cup"/></svg></span><span class="stamp is-on"><svg><use href="#i-cup"/></svg></span><span class="stamp is-on"><svg><use href="#i-cup"/></svg></span><span class="stamp is-on"><svg><use href="#i-cup"/></svg></span><span class="stamp is-on"><svg><use href="#i-cup"/></svg></span>
+                <span class="stamp stamp--gift is-on"><svg><use href="#i-gift"/></svg><em>7-й</em></span>
+              </div>
+              <p class="loyalty-card__note">Подарок готов!</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="how__step">
+          <div class="how__text">
+            <span class="how__num">04</span>
+            <h3>Вы видите всю картину</h3>
+            <p>Сколько гостей в программе, кто вернулся, сколько подарков выдано и во что они обошлись. Каждый штамп подписан именем бариста.</p>
+          </div>
+          <div class="how__shot shot shot--stats" aria-hidden="true">
+            <div class="shot__kpis"><span><b>248</b>гостей</span><span><b>61%</b>вернулись</span></div>
+            <div class="shot__bars"><i style="--h:45%"></i><i style="--h:62%"></i><i style="--h:50%"></i><i style="--h:74%"></i><i style="--h:88%"></i><i style="--h:69%"></i><i style="--h:96%"></i></div>
+            <div class="shot__log"><span>Айпери · +1 штамп</span><span>Тимур · подарок</span><span class="is-warn">Повтор — отклонён</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ДЕМО -->
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="demo__in">
+        <div class="section-head section-head--light">
+          <p class="eyebrow"><span class="eyebrow__num">02</span>Живое демо</p>
+          <h2 id="demo-title" data-split="lines">Нажимайте сами: гость, бариста и владелец на одной странице</h2>
+          <p class="section-head__lead">Получите карту как гость, войдите как бариста (PIN <b>1234</b>), поставьте штампы и выдайте подарок — панель владельца обновится сама. Данные демо хранятся только в вашем браузере.</p>
+        </div>
+
+        <div class="demo__controls">
+          <button class="btn btn--accent" type="button" data-autoplay-toggle><svg aria-hidden="true"><use href="#i-play"/></svg> <span>Сценарий за 30 секунд</span></button>
+          <button class="btn btn--ghost-light" type="button" data-demo-reset><svg aria-hidden="true"><use href="#i-reset"/></svg> Сбросить демо</button>
+          <p class="demo__tip"><svg aria-hidden="true"><use href="#i-phone"/></svg> Откройте страницу во второй вкладке — штампы синхронизируются.</p>
+        </div>
+
+        <div class="autoplay-banner" data-autoplay-banner hidden>
+          <span class="autoplay-banner__dot" aria-hidden="true"></span>
+          <span data-autoplay-step>Нажмите «Сценарий за 30 секунд» — демо пройдёт само</span>
+          <button class="autoplay-banner__stop" type="button" data-autoplay-stop>Стоп</button>
+        </div>
+
+        <div class="roles" role="tablist" aria-label="Чей экран показать">
+          <button class="roles__tab is-active" type="button" role="tab" id="tab-guest" aria-controls="panel-guest" aria-selected="true" data-role-tab="guest"><svg aria-hidden="true"><use href="#i-phone"/></svg>Гость<i class="roles__dot" aria-hidden="true"></i></button>
+          <button class="roles__tab" type="button" role="tab" id="tab-barista" aria-controls="panel-barista" aria-selected="false" tabindex="-1" data-role-tab="barista"><svg aria-hidden="true"><use href="#i-scan"/></svg>Бариста<i class="roles__dot" aria-hidden="true"></i></button>
+          <button class="roles__tab" type="button" role="tab" id="tab-owner" aria-controls="panel-owner" aria-selected="false" tabindex="-1" data-role-tab="owner"><svg aria-hidden="true"><use href="#i-chart"/></svg>Владелец<i class="roles__dot" aria-hidden="true"></i></button>
+          <span class="roles__ink" aria-hidden="true"></span>
+        </div>
+
+        <div class="stage">
+          <div class="stage__col is-active" id="panel-guest" role="tabpanel" aria-labelledby="tab-guest" data-role-panel="guest">
+            <p class="stage__label" id="label-guest"><svg aria-hidden="true"><use href="#i-phone"/></svg> Телефон гостя</p>
+            <div class="device">
+              <div class="device__screen" data-guest-screen tabindex="0" aria-label="Экран гостя"></div>
+            </div>
+          </div>
+
+          <div class="stage__col" id="panel-barista" role="tabpanel" aria-labelledby="tab-barista" data-role-panel="barista">
+            <p class="stage__label" id="label-barista"><svg aria-hidden="true"><use href="#i-scan"/></svg> Телефон бариста</p>
+            <div class="device device--dark">
+              <div class="device__screen" data-barista-screen tabindex="0" aria-label="Экран бариста"></div>
+            </div>
+          </div>
+
+          <div class="stage__col stage__col--wide" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner" data-role-panel="owner">
+            <p class="stage__label" id="label-owner"><svg aria-hidden="true"><use href="#i-chart"/></svg> Панель владельца</p>
+            <div class="board" data-owner-screen tabindex="0" aria-label="Панель владельца"></div>
+          </div>
+        </div>
+        <div class="visually-hidden" aria-live="polite" data-sr-live></div>
+      </div>
+    </section>
+
+    <!-- ЗАЩИТА -->
+    <section class="protect" id="protect" aria-labelledby="protect-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__num">03</span>Защита от накруток</p>
+        <h2 id="protect-title" data-split="lines">Штамп «для своих» не&nbsp;пройдёт незаметно</h2>
+        <p class="section-head__lead">Главный риск любой программы лояльности — не гости, а лишние отметки. Поэтому защита встроена в каждый шаг, и её можно проверить в демо.</p>
+      </div>
+      <div class="protect__grid">
+        <article class="feature" data-anim="fade-up">
+          <span class="feature__icon"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+          <h3>Код меняется каждые 30&nbsp;секунд</h3>
+          <p>QR на карте гостя обновляется каждые полминуты. Старый скриншот или фото чужой карты бариста не примет.</p>
+        </article>
+        <article class="feature" data-anim="fade-up">
+          <span class="feature__icon"><svg aria-hidden="true"><use href="#i-key"/></svg></span>
+          <h3>Личный PIN у каждого бариста</h3>
+          <p>Каждый штамп подписан именем. Видно, кто сколько отметил и в какое время.</p>
+        </article>
+        <article class="feature" data-anim="fade-up">
+          <span class="feature__icon"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+          <h3>Пауза между штампами</h3>
+          <p>Второй штамп тому же гостю раньше чем через 15 минут не поставить. Если в заказе два кофе — бариста отмечает это за один раз.</p>
+        </article>
+        <article class="feature" data-anim="fade-up">
+          <span class="feature__icon"><svg aria-hidden="true"><use href="#i-list"/></svg></span>
+          <h3>Журнал всех операций</h3>
+          <p>Отклонённые попытки и ручной ввод номера помечены. Раз в неделю сверяете штампы с продажами кофе в кассе.</p>
+        </article>
+      </div>
+      <a class="link-arrow" href="#demo" data-protect-try>Проверить защиту в демо <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </section>
+
+    <!-- ЗАПУСК -->
+    <section class="launch" id="launch" aria-labelledby="launch-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__num">04</span>Что нужно для запуска</p>
+        <h2 id="launch-title" data-split="lines">Платите один раз&nbsp;— без ежемесячной подписки</h2>
+      </div>
+      <div class="launch__in">
+        <ol class="launch__steps">
+          <li data-anim="fade-up"><b>Правила акции</b><span>Сколько штампов до подарка, какие напитки считаются, сколько живут штампы.</span></li>
+          <li data-anim="fade-up"><b>Карта в вашем стиле</b><span>Логотип, цвета и название кофейни — на карте, в шапке и на табличке.</span></li>
+          <li data-anim="fade-up"><b>QR-табличка на кассу</b><span>Гость наводит камеру и сразу получает карту. Никаких магазинов приложений.</span></li>
+          <li data-anim="fade-up"><b>Телефон или планшет бариста</b><span>Подойдёт любой смартфон с камерой и браузером. Каждому бариста — свой PIN.</span></li>
+        </ol>
+        <aside class="cost" data-anim="fade-up" aria-labelledby="cost-title">
+          <p class="cost__label" id="cost-title">Содержание после запуска</p>
+          <p class="cost__big"><span>0</span> сом в&nbsp;месяц</p>
+          <ul class="cost__list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Сервер и база — бесплатный тариф Cloudflare. До 1000 гостей укладывается в лимиты с большим запасом.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Карта на экране телефона гостя — бесплатно, работает на Android и iPhone.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Вход по номеру телефона, без платных SMS-кодов.</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>Аккаунт Cloudflare оформляется на кофейню — база гостей ваша, выгрузка в любой момент.</li>
+          </ul>
+          <p class="cost__extra"><b>По желанию:</b> карта в Apple Wallet — $99 в год (аккаунт разработчика Apple на кофейню), свой домен .kg — оплата раз в год, его лучше купить до печати QR-табличек; SMS-подтверждение номера — 1,5–2 сома за SMS.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ВОПРОСЫ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow__num">05</span>Частые вопросы</p>
+        <h2 id="faq-title" data-split="lines">Коротко о главном</h2>
+      </div>
+      <div class="faq__list" data-anim="fade-up">
+        <details>
+          <summary>Гостю нужно ставить приложение?</summary>
+          <p>Нет. Карта открывается в браузере по QR на кассе. Её можно добавить иконкой на экран телефона — выглядит и открывается как приложение.</p>
+        </details>
+        <details>
+          <summary>А если гость забыл телефон или он сел?</summary>
+          <p>Бариста находит гостя по последним цифрам номера и ставит штамп вручную. Такие операции помечаются в журнале, чтобы владелец видел, как часто это происходит.</p>
+        </details>
+        <details>
+          <summary>Нужно ли подключать кассу?</summary>
+          <p>Нет, карта работает отдельно от кассы. Если ваша касса умеет передавать чеки во внешние системы, автоматическое начисление штампов по чеку можно добавить отдельно.</p>
+        </details>
+        <details>
+          <summary>Где хранятся номера гостей и что по закону?</summary>
+          <p>В базе на аккаунте Cloudflare, оформленном на кофейню, — выгрузить её можно в любой момент. Номер телефона — персональные данные: в форму уже встроено согласие гостя, а кофейне нужна регистрация в реестре держателей персональных данных (dpa.gov.kg). Требования к хранению данных за рубежом перед запуском стоит уточнить у юриста.</p>
+        </details>
+        <details>
+          <summary>Можно сделать карту в Apple Wallet или Google Wallet?</summary>
+          <p>Да, по желанию. Для Apple Wallet кофейня оформляет свой аккаунт разработчика Apple — $99 в год, поэтому по умолчанию карта живёт на экране телефона бесплатно. Google Wallet бесплатен, но его доступность для бизнеса из Кыргызстана нужно проверить на старте.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__in">
+      <p class="footer__big" aria-hidden="true">Седьмой кофе&nbsp;— <span class="accent">в&nbsp;подарок</span></p>
+      <p data-footer-note>Демо-прототип. Кофейня «<span data-brand-name>Арча</span>» вымышленная, данные демо хранятся только в вашем браузере.</p>
+      <p class="footer__credit">создатель сайта <a href="https://www.instagram.com/aarisswoll/" rel="noopener" target="_blank">@aarisswoll</a></p>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: превью Wallet и «на экран телефона» -->
+  <div class="modal" data-modal hidden>
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <button class="modal__close" type="button" data-modal-close aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      <div data-modal-body></div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" aria-hidden="true" data-confetti></div>
+
+  <script src="js/vendor/gsap/gsap.min.js" defer></script>
+  <script src="js/vendor/gsap/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/gsap/ScrollToPlugin.min.js" defer></script>
+  <script src="js/vendor/gsap/SplitText.min.js" defer></script>
+  <script src="js/vendor/gsap/ScrambleTextPlugin.min.js" defer></script>
+  <script src="js/vendor/gsap/DrawSVGPlugin.min.js" defer></script>
+  <script src="js/vendor/gsap/MorphSVGPlugin.min.js" defer></script>
+  <script src="js/vendor/gsap/Flip.min.js" defer></script>
+  <script src="js/vendor/gsap/Draggable.min.js" defer></script>
+  <script src="js/vendor/gsap/InertiaPlugin.min.js" defer></script>
+  <script src="js/vendor/gsap/CustomEase.min.js" defer></script>
+  <script src="js/vendor/lenis/lenis.min.js" defer></script>
+  <script src="js/motion-kit.js" defer></script>
+  <script src="js/vendor/qrcode/qrcode.min.js" defer></script>
+  <script src="js/config.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/demo.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
